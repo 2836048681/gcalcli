@@ -119,6 +119,16 @@ def test_agenda_update_tsv_escapes(PatchedGCalI):
     ])
 
 
+def test_agenda_update_ignores_surplus_tsv_columns(PatchedGCalI):
+    cal_names = parse_cal_names(['jcrowgey@uw.edu'], None)
+    gcal = PatchedGCalI(cal_names=cal_names)
+    data = 'id\taction\nextra\tignore\n'
+
+    gcal.AgendaUpdate(io.StringIO(data))
+
+    gcal.api_tracker.verify_no_mutating_calls()
+
+
 def test_updates(PatchedGCalI):
     since = datetime(2019, 7, 10)
     assert PatchedGCalI().UpdatesQuery(since) == 0

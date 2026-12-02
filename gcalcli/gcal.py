@@ -1361,7 +1361,7 @@ class GoogleCalendarInterface:
             # Decode once so escaped backslashes stay literal, and leave
             # unknown escape sequences and Unicode text untouched.
             for field, value in row.items():
-                if value is not None:
+                if isinstance(value, str):
                     row[field] = re.sub(
                         r'\\[\\tnr]', lambda match: escapes[match[0]], value
                     )
